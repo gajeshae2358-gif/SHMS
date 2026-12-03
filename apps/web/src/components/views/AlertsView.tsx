@@ -55,16 +55,18 @@ export const AlertsView: React.FC<AlertsViewProps> = ({ onAlertsChanged }) => {
   const [targetCaretakerId, setTargetCaretakerId] = useState("");
   const [dispatchSeverity, setDispatchSeverity] = useState("at_risk");
   const [dispatchMessage, setDispatchMessage] = useState("");
+  const [alsoAlertCandidate, setAlsoAlertCandidate] = useState(false);
   const [dispatchError, setDispatchError] = useState<string | null>(null);
   const [dispatchSuccess, setDispatchSuccess] = useState<string | null>(null);
   const [dispatchSubmitting, setDispatchSubmitting] = useState(false);
 
-  const openDispatchModal = async () => {
+  const openDispatchModal = async (preselectedCandidateId?: string, preselectedSeverity?: string) => {
     setDispatchError(null);
     setDispatchSuccess(null);
     setDispatchMessage("");
-    setDispatchSeverity("at_risk");
+    setDispatchSeverity(preselectedSeverity || "at_risk");
     setTargetCaretakerId("");
+    setAlsoAlertCandidate(false);
 
     if (isAdmin) {
       const [usersData, ctData] = await Promise.all([
@@ -74,12 +76,12 @@ export const AlertsView: React.FC<AlertsViewProps> = ({ onAlertsChanged }) => {
       const cands = (Array.isArray(usersData) ? usersData : []).filter((u: any) => u.role === "primary_user");
       setDispatchCandidates(cands);
       setDispatchCaretakers(Array.isArray(ctData) ? ctData : []);
-      setTargetCandidateId(cands[0]?.id || "");
+      setTargetCandidateId(preselectedCandidateId || cands[0]?.id || "");
     } else if (isCaretaker) {
       const overview = await ApiClient.fetchPatientsOverview();
       const assigned = Array.isArray(overview) ? overview : [];
       setDispatchCandidates(assigned);
-      setTargetCandidateId(assigned[0]?.subject_id || "");
+      setTargetCandidateId(preselectedCandidateId || assigned[0]?.subject_id || "");
     }
     setDispatchOpen(true);
   };
@@ -97,9 +99,14 @@ export const AlertsView: React.FC<AlertsViewProps> = ({ onAlertsChanged }) => {
           caretaker_id: targetCaretakerId || undefined,
           severity: dispatchSeverity,
           message: dispatchMessage.trim(),
+          also_alert_candidate: alsoAlertCandidate,
         });
         const ctNames = (res.notified_caretakers || []).map((c: any) => c.name).join(", ");
-        setDispatchSuccess(`Alert dispatched for ${res.candidate_name} to: ${ctNames || "Assigned Caretakers"}`);
+        setDispatchSuccess(
+          `Alert dispatched for ${res.candidate_name} to: ${ctNames || "Assigned Caretakers"}${
+            res.also_alerted_candidate ? " (and Candidate notified)" : ""
+          }`
+        );
       } else if (isCaretaker) {
         const res = await ApiClient.alertCandidate({
           candidate_id: targetCandidateId,
@@ -292,7 +299,7 @@ export const AlertsView: React.FC<AlertsViewProps> = ({ onAlertsChanged }) => {
           {(isAdmin || isCaretaker) && (
             <button
               type="button"
-              onClick={openDispatchModal}
+              onClick={() => openDispatchModal()}
               className="flex items-center gap-1.5 rounded-xl bg-rose-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-rose-500 transition-all shadow"
             >
               <BellRing className="h-3.5 w-3.5" />
@@ -386,6 +393,17 @@ export const AlertsView: React.FC<AlertsViewProps> = ({ onAlertsChanged }) => {
               </div>
 
               <div className="flex flex-wrap items-center gap-2 self-end sm:self-center">
+                {isCaretaker && a.candidateId && (
+                  <button
+                    type="button"
+                    onClick={() => openDispatchModal(a.candidateId, a.severity)}
+                    className="flex items-center gap-1.5 rounded-xl border border-rose-500/40 bg-rose-50 dark:bg-rose-500/15 px-3 py-1.5 text-xs font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-500/25 transition-all"
+                  >
+                    <BellRing className="h-3.5 w-3.5" />
+                    <span>Alert Candidate</span>
+                  </button>
+                )}
+
                 {isCaretaker && a.alertId && (
                   <button
                     type="button"
@@ -620,6 +638,18 @@ export const AlertsView: React.FC<AlertsViewProps> = ({ onAlertsChanged }) => {
                   className="w-full rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs text-slate-900 dark:text-white focus:border-brand-orange focus:outline-none"
                 />
               </div>
+
+              {isAdmin && (
+                <label className="flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 px-3 py-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={alsoAlertCandidate}
+                    onChange={(e) => setAlsoAlertCandidate(e.target.checked)}
+                    className="h-3.5 w-3.5 accent-brand-orange rounded"
+                  />
+                  <span>Also alert Candidate directly</span>
+                </label>
+              )}
 
               <div className="flex gap-3 pt-2">
                 <button

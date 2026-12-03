@@ -221,6 +221,19 @@ async def test_reports_multi_subject_real_metrics_and_file_download(client: http
         await db.commit()
 
     try:
+        # Candidate cannot generate reports themselves (only Admin and Caretaker)
+        cand_gen = await client.post(
+            "/api/v1/reports",
+            headers=patient_headers,
+            json={
+                "kind": "weekly",
+                "period_start": week_ago.isoformat(),
+                "period_end": today.isoformat(),
+                "language": "en",
+            },
+        )
+        assert cand_gen.status_code == 403
+
         # Caretaker with reports consent generates a report for the patient
         gen_res = await client.post(
             "/api/v1/reports",

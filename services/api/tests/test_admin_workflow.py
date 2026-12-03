@@ -240,3 +240,82 @@ async def test_alert_caretaker_isolation_and_caretaker_suggestion_flow(
     assert del_c2.status_code == 200
     del_un = await client.delete(f"/api/v1/admin/candidates/{un_id}", headers=admin_headers)
     assert del_un.status_code == 200
+
+
+@pytest.mark.asyncio
+async def test_admin_caretaker_alert_enables_candidate_alert_and_optional_direct_notify(
+    client: AsyncClient, admin_headers, caretaker1_headers
+):
+    from src.core.database import AsyncSessionLocal
+    from src.core.models import FamilyLink, LinkPermission
+    from sqlalchemy import delete, select
+
+    cand_email = f"cand_relay_{uuid.uuid4().hex[:6]}@shms.health"
+    add_res = await client.post(
+        "/api/v1/admin/candidates",
+        json={
+            "full_name": "Candidate Relay Test",
+            "contact": cand_email,
+            "password": "CandidateRelay#2026",
+            "caretaker_ids": ["usr-caretaker-001"],
+        },
+        headers=admin_headers,
+    )
+    assert add_res.status_code == 201
+    cand_id = add_res.json()["data"]["id"]
+
+    # Simulate legacy FamilyLink missing sos_alerts LinkPermission
+    async with AsyncSessionLocal() as db:
+        lnk = (
+            await db.execute(
+                select(FamilyLink).where(
+                    FamilyLink.owner_id == cand_id,
+                    FamilyLink.member_id == "usr-caretaker-001",
+                )
+            )
+        ).scalar_one()
+        await db.execute(delete(LinkPermission).where(LinkPermission.link_id == lnk.id))
+        await db.commit()
+
+    # Admin alerts Caretaker 1 and sets also_alert_candidate=True
+    alert_res = await client.post(
+        "/api/v1/admin/alerts/caretaker",
+        json={
+            "candidate_id": cand_id,
+            "caretaker_id": "usr-caretaker-001",
+            "severity": "critical",
+            "message": "High BP reading flagged by admin",
+            "also_alert_candidate": True,
+        },
+        headers=admin_headers,
+    )
+    assert alert_res.status_code == 201
+    assert alert_res.json()["data"]["also_alerted_candidate"] is True
+
+    # Caretaker 1 can now alert that Candidate too (permissions restored automatically)
+    ct_to_cand = await client.post(
+        "/api/v1/health/alerts/candidate",
+        json={
+            "candidate_id": cand_id,
+            "severity": "critical",
+            "message": "Please sit down and recheck blood pressure now.",
+        },
+        headers=caretaker1_headers,
+    )
+    assert ct_to_cand.status_code == 201
+    assert ct_to_cand.json()["data"]["candidate_id"] == cand_id
+
+    # Candidate received notifications from both admin direct flag and caretaker alert
+    login_res = await client.post(
+        "/api/v1/auth/login",
+        json={"contact": cand_email, "password": "CandidateRelay#2026"},
+    )
+    cand_headers = {"Authorization": f"Bearer {login_res.json()['data']['access_token']}"}
+    cand_notifs = await client.get("/api/v1/notifications", headers=cand_headers)
+    assert cand_notifs.status_code == 200
+    kinds = [n["payload"].get("kind") for n in cand_notifs.json()["data"]]
+    assert "admin_alert" in kinds
+    assert "caretaker_alert" in kinds
+
+    del_res = await client.delete(f"/api/v1/admin/candidates/{cand_id}", headers=admin_headers)
+    assert del_res.status_code == 200

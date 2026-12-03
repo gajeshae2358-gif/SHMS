@@ -59,6 +59,7 @@ export const AdminView: React.FC = () => {
   const [alertCaretakerId, setAlertCaretakerId] = useState("");
   const [alertSeverity, setAlertSeverity] = useState("at_risk");
   const [alertMessage, setAlertMessage] = useState("");
+  const [alsoAlertCandidate, setAlsoAlertCandidate] = useState(false);
   const [alertError, setAlertError] = useState<string | null>(null);
   const [alertSuccess, setAlertSuccess] = useState<string | null>(null);
   const [submittingAlert, setSubmittingAlert] = useState(false);
@@ -140,6 +141,7 @@ export const AdminView: React.FC = () => {
     setAlertCaretakerId("");
     setAlertSeverity("at_risk");
     setAlertMessage("");
+    setAlsoAlertCandidate(false);
     setAlertError(null);
     setAlertSuccess(null);
     setAlertModalOpen(true);
@@ -156,9 +158,14 @@ export const AdminView: React.FC = () => {
         caretaker_id: alertCaretakerId || undefined,
         severity: alertSeverity,
         message: alertMessage,
+        also_alert_candidate: alsoAlertCandidate,
       });
       const ctNames = (res.notified_caretakers || []).map((c: any) => c.name).join(", ");
-      setAlertSuccess(`Alert dispatched for ${res.candidate_name} to: ${ctNames || "Assigned Caretakers"}`);
+      setAlertSuccess(
+        `Alert dispatched for ${res.candidate_name} to: ${ctNames || "Assigned Caretakers"}${
+          res.also_alerted_candidate ? " (and Candidate notified)" : ""
+        }`
+      );
       await loadAdminData();
       setTimeout(() => {
         setAlertModalOpen(false);
@@ -580,6 +587,16 @@ export const AdminView: React.FC = () => {
                 </div>
               </div>
 
+              <label className="flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 px-3 py-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={alsoAlertCandidate}
+                  onChange={(e) => setAlsoAlertCandidate(e.target.checked)}
+                  className="h-3.5 w-3.5 accent-brand-orange rounded"
+                />
+                <span>Also alert Candidate directly</span>
+              </label>
+
               <div className="flex gap-3 pt-2">
                 <button
                   type="button"
@@ -700,6 +717,16 @@ export const AdminView: React.FC = () => {
                   className="w-full rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs text-slate-900 dark:text-white focus:border-brand-orange focus:outline-none"
                 />
               </div>
+
+              <label className="flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 px-3 py-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={alsoAlertCandidate}
+                  onChange={(e) => setAlsoAlertCandidate(e.target.checked)}
+                  className="h-3.5 w-3.5 accent-brand-orange rounded"
+                />
+                <span>Also alert Candidate directly</span>
+              </label>
 
               <div className="flex gap-3 pt-2">
                 <button

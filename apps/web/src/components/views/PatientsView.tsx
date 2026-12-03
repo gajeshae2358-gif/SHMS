@@ -20,6 +20,7 @@ export const PatientsView: React.FC<PatientsViewProps> = ({ onSelectCandidate })
   const [alertCaretakerId, setAlertCaretakerId] = useState("");
   const [alertSeverity, setAlertSeverity] = useState("at_risk");
   const [alertMsg, setAlertMsg] = useState("");
+  const [alsoAlertCandidate, setAlsoAlertCandidate] = useState(false);
   const [alertErr, setAlertErr] = useState<string | null>(null);
   const [alertOk, setAlertOk] = useState<string | null>(null);
   const [alertSending, setAlertSending] = useState(false);
@@ -236,6 +237,7 @@ export const PatientsView: React.FC<PatientsViewProps> = ({ onSelectCandidate })
                       setAlertMsg("");
                       setAlertSeverity("at_risk");
                       setAlertCaretakerId("");
+                      setAlsoAlertCandidate(false);
                       setAlertTarget({ id: p.subject_id, name: p.full_name });
                     }}
                     className="flex items-center gap-1.5 rounded-xl bg-rose-600/90 px-3 py-1.5 text-xs font-bold text-white hover:bg-rose-500 transition-all shadow-sm"
@@ -297,9 +299,14 @@ export const PatientsView: React.FC<PatientsViewProps> = ({ onSelectCandidate })
                       caretaker_id: alertCaretakerId || undefined,
                       severity: alertSeverity,
                       message: alertMsg.trim(),
+                      also_alert_candidate: alsoAlertCandidate,
                     });
                     const names = (res.notified_caretakers || []).map((c: any) => c.name).join(", ");
-                    setAlertOk(`Alert sent to ${names || "Assigned Caretaker"}.`);
+                    setAlertOk(
+                      `Alert sent to ${names || "Assigned Caretaker"}${
+                        res.also_alerted_candidate ? " (and Candidate notified)" : ""
+                      }.`
+                    );
                   } else {
                     await ApiClient.alertCandidate({
                       candidate_id: alertTarget.id,
@@ -362,6 +369,18 @@ export const PatientsView: React.FC<PatientsViewProps> = ({ onSelectCandidate })
                   className="w-full rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs text-slate-900 dark:text-white focus:border-brand-orange focus:outline-none"
                 />
               </div>
+
+              {isAdmin && (
+                <label className="flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 px-3 py-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={alsoAlertCandidate}
+                    onChange={(e) => setAlsoAlertCandidate(e.target.checked)}
+                    className="h-3.5 w-3.5 accent-brand-orange rounded"
+                  />
+                  <span>Also alert Candidate directly</span>
+                </label>
+              )}
 
               <div className="flex gap-3 pt-2">
                 <button
@@ -463,7 +482,19 @@ export const PatientsView: React.FC<PatientsViewProps> = ({ onSelectCandidate })
                   </select>
                 </div>
 
-                <div className="flex gap-3 pt-2">
+                {isAdmin && (
+                <label className="flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 px-3 py-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={alsoAlertCandidate}
+                    onChange={(e) => setAlsoAlertCandidate(e.target.checked)}
+                    className="h-3.5 w-3.5 accent-brand-orange rounded"
+                  />
+                  <span>Also alert Candidate directly</span>
+                </label>
+              )}
+
+              <div className="flex gap-3 pt-2">
                   <button
                     type="button"
                     onClick={() => setAddModalOpen(false)}

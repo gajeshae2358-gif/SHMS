@@ -374,6 +374,7 @@ export class ApiClient {
     caretaker_id?: string;
     severity: string;
     message: string;
+    also_alert_candidate?: boolean;
   }) {
     return await this.requestJson(
       `/admin/alerts/caretaker`,

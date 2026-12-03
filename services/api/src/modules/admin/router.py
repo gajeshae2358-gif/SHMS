@@ -34,6 +34,59 @@ class AlertCaretakerRequest(BaseModel):
     caretaker_id: Optional[str] = None
     severity: str = "at_risk"  # critical, at_risk, attention
     message: str = Field(..., min_length=2, max_length=500)
+    also_alert_candidate: bool = False
+
+
+CARETAKER_PERMISSION_CATEGORIES = (
+    "vitals",
+    "medication",
+    "nutrition",
+    "reports",
+    "sos_alerts",
+    "ai_summary",
+)
+
+
+async def _ensure_caretaker_link_and_permissions(
+    db: AsyncSession,
+    candidate_id: str,
+    caretaker_id: str,
+) -> None:
+    link_res = await db.execute(
+        select(FamilyLink).where(FamilyLink.owner_id == candidate_id, FamilyLink.member_id == caretaker_id)
+    )
+    link = link_res.scalar_one_or_none()
+    if not link:
+        link = FamilyLink(
+            owner_id=candidate_id,
+            member_id=caretaker_id,
+            member_role="caregiver",
+            status="active",
+        )
+        db.add(link)
+        await db.flush()
+        for cat in CARETAKER_PERMISSION_CATEGORIES:
+            db.add(LinkPermission(link_id=link.id, category=cat, allowed=True))
+        return
+
+    if link.status != "active" or link.member_role != "caregiver":
+        link.status = "active"
+        link.member_role = "caregiver"
+        await db.flush()
+
+    # Preserve existing category exclusions (e.g. nutrition) while ensuring sos_alerts access
+    sos_perm = (
+        await db.execute(
+            select(LinkPermission).where(
+                LinkPermission.link_id == link.id,
+                LinkPermission.category == "sos_alerts",
+            )
+        )
+    ).scalar_one_or_none()
+    if not sos_perm:
+        db.add(LinkPermission(link_id=link.id, category="sos_alerts", allowed=True))
+    elif not sos_perm.allowed:
+        sos_perm.allowed = True
 
 
 @router.get("/users")
@@ -285,26 +338,7 @@ async def alert_caretaker_for_candidate(
         if not ct_role_res.scalar_one_or_none():
             raise AppException(code="caretaker_not_found", message="Caretaker not found.", status_code=status.HTTP_404_NOT_FOUND)
         target_caretaker_ids.append(req.caretaker_id)
-
-        # Ensure caretaker has active link to inspect this candidate
-        link_res = await db.execute(
-            select(FamilyLink).where(FamilyLink.owner_id == req.candidate_id, FamilyLink.member_id == req.caretaker_id)
-        )
-        link = link_res.scalar_one_or_none()
-        if not link:
-            link = FamilyLink(
-                owner_id=req.candidate_id,
-                member_id=req.caretaker_id,
-                member_role="caregiver",
-                status="active",
-            )
-            db.add(link)
-            await db.flush()
-            for cat in ["vitals", "medication", "nutrition", "reports", "sos_alerts", "ai_summary"]:
-                db.add(LinkPermission(link_id=link.id, category=cat, allowed=True))
-        elif link.status != "active":
-            link.status = "active"
-            link.member_role = "caregiver"
+        await _ensure_caretaker_link_and_permissions(db, req.candidate_id, req.caretaker_id)
     else:
         links_res = await db.execute(
             select(FamilyLink.member_id).where(
@@ -320,6 +354,8 @@ async def alert_caretaker_for_candidate(
                 message="No caretakers are assigned to this candidate. Please select a caretaker.",
                 status_code=status.HTTP_400_BAD_REQUEST,
             )
+        for cid in target_caretaker_ids:
+            await _ensure_caretaker_link_and_permissions(db, req.candidate_id, cid)
 
     alert = Alert(
         user_id=req.candidate_id,
@@ -354,6 +390,21 @@ async def alert_caretaker_for_candidate(
         ))
         notified.append({"id": cid, "name": cname})
 
+    if req.also_alert_candidate:
+        db.add(Notification(
+            user_id=req.candidate_id,
+            type="alert",
+            payload={
+                "alert_id": alert.id,
+                "candidate_id": req.candidate_id,
+                "candidate_name": candidate_name,
+                "severity": severity,
+                "message": req.message.strip(),
+                "dispatched_by": admin.id,
+                "kind": "admin_alert",
+            },
+        ))
+
     db.add(AuditLog(
         actor_id=admin.id,
         subject_id=req.candidate_id,
@@ -363,6 +414,7 @@ async def alert_caretaker_for_candidate(
             "severity": severity,
             "message": req.message.strip(),
             "caretakers": [n["id"] for n in notified],
+            "also_alerted_candidate": req.also_alert_candidate,
         },
     ))
 
@@ -374,6 +426,7 @@ async def alert_caretaker_for_candidate(
             "candidate_name": candidate_name,
             "severity": severity,
             "notified_caretakers": notified,
+            "also_alerted_candidate": req.also_alert_candidate,
         }
     }
 

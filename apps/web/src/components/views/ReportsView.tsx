@@ -19,8 +19,9 @@ import { useTranslation } from "@/lib/i18n";
 import { ReportItem, ReportShareResult } from "@/lib/types";
 
 export const ReportsView: React.FC = () => {
-  const { user, activeSubject, isCandidate } = useAuth();
+  const { user, activeSubject, isAdmin, isCaretaker, isCandidate } = useAuth();
   const { language } = useTranslation();
+  const canGenerateReports = isAdmin || isCaretaker;
 
   const [reports, setReports] = useState<ReportItem[]>([]);
   const [loading, setLoading] = useState(false);
@@ -147,7 +148,9 @@ export const ReportsView: React.FC = () => {
             Clinical Health Reports & Analytics
           </h2>
           <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
-            Longitudinal health summaries and expiring physician share tokens backed by `/api/v1/reports`
+            {canGenerateReports
+              ? `Generate and share longitudinal health reports for ${activeSubject.fullName || "your selected candidate"}`
+              : "View and download clinical health reports provided by your administrator or caretaker"}
           </p>
         </div>
         <button
@@ -175,52 +178,54 @@ export const ReportsView: React.FC = () => {
         </div>
       )}
 
-      {/* Generate Report Form */}
-      <form
-        onSubmit={handleGenerateReport}
-        className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#101728]/90 p-5 glass-card shadow-card grid grid-cols-1 sm:grid-cols-4 gap-3 items-end"
-      >
-        <div>
-          <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Report Type</label>
-          <select
-            value={kind}
-            onChange={(e) => setKind(e.target.value as "daily" | "weekly" | "monthly")}
-            className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs text-slate-900 dark:text-white"
-          >
-            <option value="daily">Daily Summary</option>
-            <option value="weekly">Weekly Summary</option>
-            <option value="monthly">Monthly Summary</option>
-          </select>
-        </div>
-        <div>
-          <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Period Start</label>
-          <input
-            type="date"
-            required
-            value={periodStart}
-            onChange={(e) => setPeriodStart(e.target.value)}
-            className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs text-slate-900 dark:text-white"
-          />
-        </div>
-        <div>
-          <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Period End</label>
-          <input
-            type="date"
-            required
-            value={periodEnd}
-            onChange={(e) => setPeriodEnd(e.target.value)}
-            className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs text-slate-900 dark:text-white"
-          />
-        </div>
-        <button
-          type="submit"
-          disabled={creating}
-          className="flex items-center justify-center gap-1.5 rounded-xl bg-brand-orange px-4 py-2 text-xs font-bold text-white hover:bg-orange-500 transition-all disabled:opacity-50"
+      {/* Generate Report Form (Admin & Caretaker only) */}
+      {canGenerateReports && (
+        <form
+          onSubmit={handleGenerateReport}
+          className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#101728]/90 p-5 glass-card shadow-card grid grid-cols-1 sm:grid-cols-4 gap-3 items-end"
         >
-          <Plus className="h-4 w-4" />
-          <span>{creating ? "Generating..." : "Generate Report"}</span>
-        </button>
-      </form>
+          <div>
+            <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Report Type</label>
+            <select
+              value={kind}
+              onChange={(e) => setKind(e.target.value as "daily" | "weekly" | "monthly")}
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs text-slate-900 dark:text-white"
+            >
+              <option value="daily">Daily Summary</option>
+              <option value="weekly">Weekly Summary</option>
+              <option value="monthly">Monthly Summary</option>
+            </select>
+          </div>
+          <div>
+            <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Period Start</label>
+            <input
+              type="date"
+              required
+              value={periodStart}
+              onChange={(e) => setPeriodStart(e.target.value)}
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs text-slate-900 dark:text-white"
+            />
+          </div>
+          <div>
+            <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Period End</label>
+            <input
+              type="date"
+              required
+              value={periodEnd}
+              onChange={(e) => setPeriodEnd(e.target.value)}
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs text-slate-900 dark:text-white"
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={creating}
+            className="flex items-center justify-center gap-1.5 rounded-xl bg-brand-orange px-4 py-2 text-xs font-bold text-white hover:bg-orange-500 transition-all disabled:opacity-50"
+          >
+            <Plus className="h-4 w-4" />
+            <span>{creating ? "Generating..." : "Generate Report"}</span>
+          </button>
+        </form>
+      )}
 
       {/* Reports List */}
       {loading && reports.length === 0 ? (
@@ -229,7 +234,9 @@ export const ReportsView: React.FC = () => {
         </div>
       ) : reports.length === 0 ? (
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#101728]/90 p-8 text-center text-xs text-slate-600 dark:text-slate-400">
-          No clinical reports generated yet. Use the form above to generate your first report.
+          {canGenerateReports
+            ? "No clinical reports generated yet. Use the form above to generate a report for the selected candidate."
+            : "No clinical reports have been provided by your administrator or caretaker yet."}
         </div>
       ) : (
         <div className="space-y-4">

@@ -10,7 +10,7 @@ from sqlalchemy import desc, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.core.database import get_db
-from src.core.dependencies import get_current_user, verify_subject_access
+from src.core.dependencies import get_current_user, get_user_roles, verify_subject_access
 from src.core.exceptions import AppException
 from src.core.models import DoseEvent, HealthReading, Report, ReportShare, User
 
@@ -130,6 +130,13 @@ async def generate_report(
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
+    roles = await get_user_roles(user.id, db)
+    if "admin" not in roles and "caregiver" not in roles:
+        raise AppException(
+            code="forbidden_report_generation",
+            message="Only administrators and caretakers can generate reports for candidates.",
+            status_code=status.HTTP_403_FORBIDDEN,
+        )
     if req.period_end < req.period_start:
         raise AppException(
             code="invalid_period",
