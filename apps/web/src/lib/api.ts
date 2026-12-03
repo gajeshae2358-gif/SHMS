@@ -341,6 +341,23 @@ export class ApiClient {
     }
   }
 
+  static async addCaretaker(payload: {
+    full_name: string;
+    contact: string;
+    password: string;
+    candidate_ids?: string[];
+  }) {
+    return await this.requestJson(
+      `/admin/caretakers`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      },
+      "Failed to add caretaker."
+    );
+  }
+
   static async addCandidate(payload: {
     full_name: string;
     contact: string;

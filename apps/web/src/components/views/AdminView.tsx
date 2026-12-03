@@ -53,6 +53,16 @@ export const AdminView: React.FC = () => {
   const [addSuccess, setAddSuccess] = useState<string | null>(null);
   const [submittingAdd, setSubmittingAdd] = useState(false);
 
+  // Add Caretaker Modal State
+  const [addCtModalOpen, setAddCtModalOpen] = useState(false);
+  const [ctName, setCtName] = useState("");
+  const [ctContact, setCtContact] = useState("");
+  const [ctPassword, setCtPassword] = useState("");
+  const [selectedCandidatesForCt, setSelectedCandidatesForCt] = useState<string[]>([]);
+  const [addCtError, setAddCtError] = useState<string | null>(null);
+  const [addCtSuccess, setAddCtSuccess] = useState<string | null>(null);
+  const [submittingAddCt, setSubmittingAddCt] = useState(false);
+
   // Alert Caretaker Modal State
   const [alertModalOpen, setAlertModalOpen] = useState(false);
   const [alertCandidateId, setAlertCandidateId] = useState("");
@@ -101,6 +111,41 @@ export const AdminView: React.FC = () => {
     setSelectedCaretakers((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
+  };
+
+  const toggleCandidateForCt = (id: string) => {
+    setSelectedCandidatesForCt((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const handleAddCaretaker = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAddCtError(null);
+    setAddCtSuccess(null);
+    setSubmittingAddCt(true);
+    try {
+      const created = await ApiClient.addCaretaker({
+        full_name: ctName,
+        contact: ctContact,
+        password: ctPassword,
+        candidate_ids: selectedCandidatesForCt,
+      });
+      setAddCtSuccess(`Caretaker "${created.full_name}" added successfully! They can now sign in with ${ctContact}.`);
+      setCtName("");
+      setCtContact("");
+      setCtPassword("");
+      setSelectedCandidatesForCt([]);
+      await loadAdminData();
+      setTimeout(() => {
+        setAddCtModalOpen(false);
+        setAddCtSuccess(null);
+      }, 1400);
+    } catch (err: any) {
+      setAddCtError(err?.message || "Failed to add caretaker.");
+    } finally {
+      setSubmittingAddCt(false);
+    }
   };
 
   const handleAddCandidate = async (e: React.FormEvent) => {
@@ -218,6 +263,18 @@ export const AdminView: React.FC = () => {
           >
             <UserPlus className="h-4 w-4" />
             <span>Add Candidate</span>
+          </button>
+
+          <button
+            onClick={() => {
+              setAddCtError(null);
+              setAddCtSuccess(null);
+              setAddCtModalOpen(true);
+            }}
+            className="flex items-center gap-1.5 rounded-xl bg-cyan-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-cyan-500 transition-all"
+          >
+            <UserPlus className="h-4 w-4" />
+            <span>Add Caretaker</span>
           </button>
 
           <button
@@ -611,6 +668,123 @@ export const AdminView: React.FC = () => {
                   className="flex-1 rounded-xl bg-brand-orange py-2.5 text-xs font-bold text-white hover:bg-orange-500 shadow-glow disabled:opacity-50"
                 >
                   {submittingAdd ? "Adding..." : "Register Candidate"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Add Caretaker Modal */}
+      {addCtModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 dark:bg-black/75 backdrop-blur-md p-4">
+          <div className="relative w-full max-w-md rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#101728] p-6 shadow-2xl glass-card">
+            <button
+              onClick={() => setAddCtModalOpen(false)}
+              className="absolute right-4 top-4 rounded-xl p-1.5 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white"
+            >
+              <X className="h-5 w-5" />
+            </button>
+
+            <h3 className="text-base font-bold text-slate-900 dark:text-white mb-1 flex items-center gap-2">
+              <UserPlus className="h-4 w-4 text-cyan-600 dark:text-brand-cyan" />
+              Add New Caretaker
+            </h3>
+            <p className="text-xs text-slate-600 dark:text-slate-400 mb-4">
+              Register caretaker credentials and optionally assign candidates.
+            </p>
+
+            {addCtError && (
+              <div className="mb-3 flex items-center gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-700 dark:text-rose-300">
+                <AlertCircle className="h-4 w-4 shrink-0" />
+                <span>{addCtError}</span>
+              </div>
+            )}
+
+            {addCtSuccess && (
+              <div className="mb-3 flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-3 text-xs text-emerald-700 dark:text-emerald-300 font-semibold">
+                <Check className="h-4 w-4 shrink-0" />
+                <span>{addCtSuccess}</span>
+              </div>
+            )}
+
+            <form onSubmit={handleAddCaretaker} className="space-y-3">
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Caretaker Name</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. Caretaker 1"
+                  value={ctName}
+                  onChange={(e) => setCtName(e.target.value)}
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs text-slate-900 dark:text-white focus:border-brand-cyan focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Email / Mobile Contact</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. caretaker1@shms.health"
+                  value={ctContact}
+                  onChange={(e) => setCtContact(e.target.value)}
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs text-slate-900 dark:text-white focus:border-brand-cyan focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Login Password</label>
+                <input
+                  type="password"
+                  required
+                  minLength={6}
+                  placeholder="Min 6 characters"
+                  value={ctPassword}
+                  onChange={(e) => setCtPassword(e.target.value)}
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs text-slate-900 dark:text-white focus:border-brand-cyan focus:outline-none"
+                />
+              </div>
+
+              {candidates.length > 0 && (
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Assign Candidate(s) (optional)</label>
+                  <div className="flex flex-wrap gap-2">
+                    {candidates.map((c) => {
+                      const checked = selectedCandidatesForCt.includes(c.id);
+                      return (
+                        <button
+                          key={c.id}
+                          type="button"
+                          onClick={() => toggleCandidateForCt(c.id)}
+                          className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all ${
+                            checked
+                              ? "border-brand-orange bg-orange-500/15 dark:bg-orange-500/20 text-orange-700 dark:text-orange-300"
+                              : "border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-700"
+                          }`}
+                        >
+                          {c.full_name}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              <div className="flex gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setAddCtModalOpen(false)}
+                  className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 py-2.5 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={submittingAddCt}
+                  className="flex-1 rounded-xl bg-cyan-600 py-2.5 text-xs font-bold text-white hover:bg-cyan-500 disabled:opacity-50"
+                >
+                  {submittingAddCt ? "Adding..." : "Register Caretaker"}
                 </button>
               </div>
             </form>

@@ -319,3 +319,58 @@ async def test_admin_caretaker_alert_enables_candidate_alert_and_optional_direct
 
     del_res = await client.delete(f"/api/v1/admin/candidates/{cand_id}", headers=admin_headers)
     assert del_res.status_code == 200
+
+
+@pytest.mark.asyncio
+async def test_admin_create_caretaker_and_rbac(
+    client: AsyncClient, admin_headers, caretaker1_headers, candidate1_headers
+):
+    from sqlalchemy import delete, select
+    from src.core.database import AsyncSessionLocal
+    from src.core.models import AuditLog, Consent, FamilyLink, LinkPermission, User, UserProfile, UserRole, UserSetting
+
+    ct_email = f"ct_{uuid.uuid4().hex[:6]}@shms.health"
+    payload = {
+        "full_name": "Caretaker Production",
+        "contact": ct_email,
+        "password": "CaretakerPass#2026",
+        "candidate_ids": ["usr-candidate-001"],
+    }
+
+    # Non-admins cannot create caretakers
+    assert (await client.post("/api/v1/admin/caretakers", json=payload, headers=caretaker1_headers)).status_code == 403
+    assert (await client.post("/api/v1/admin/caretakers", json=payload, headers=candidate1_headers)).status_code == 403
+
+    # Admin creates caretaker cleanly
+    res = await client.post("/api/v1/admin/caretakers", json=payload, headers=admin_headers)
+    assert res.status_code == 201
+    ct_data = res.json()["data"]
+    ct_id = ct_data["id"]
+    assert ct_data["role"] == "caregiver"
+    assert any(c["id"] == "usr-candidate-001" for c in ct_data["candidates"])
+
+    # Appears in admin caretakers list & can authenticate
+    list_res = await client.get("/api/v1/admin/caretakers", headers=admin_headers)
+    assert list_res.status_code == 200
+    assert any(c["id"] == ct_id for c in list_res.json()["data"])
+
+    login_res = await client.post(
+        "/api/v1/auth/login",
+        json={"contact": ct_email, "password": "CaretakerPass#2026"},
+    )
+    assert login_res.status_code == 200
+    assert login_res.json()["data"]["role"] == "caregiver"
+
+    # Cleanup created caretaker
+    async with AsyncSessionLocal() as db:
+        lnks = (await db.execute(select(FamilyLink).where(FamilyLink.member_id == ct_id))).scalars().all()
+        for lnk in lnks:
+            await db.execute(delete(LinkPermission).where(LinkPermission.link_id == lnk.id))
+            await db.delete(lnk)
+        await db.execute(delete(AuditLog).where(AuditLog.subject_id == ct_id))
+        await db.execute(delete(Consent).where(Consent.user_id == ct_id))
+        await db.execute(delete(UserSetting).where(UserSetting.user_id == ct_id))
+        await db.execute(delete(UserRole).where(UserRole.user_id == ct_id))
+        await db.execute(delete(UserProfile).where(UserProfile.user_id == ct_id))
+        await db.execute(delete(User).where(User.id == ct_id))
+        await db.commit()

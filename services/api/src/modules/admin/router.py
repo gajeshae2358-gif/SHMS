@@ -29,6 +29,14 @@ class AddCandidateRequest(BaseModel):
     language: str = "en"
 
 
+class AddCaretakerRequest(BaseModel):
+    full_name: str = Field(..., min_length=2, max_length=120)
+    contact: str = Field(..., min_length=3, max_length=255)
+    password: str = Field(..., min_length=6, max_length=128)
+    candidate_ids: Optional[List[str]] = []
+    language: str = "en"
+
+
 class AlertCaretakerRequest(BaseModel):
     candidate_id: str
     caretaker_id: Optional[str] = None
@@ -173,6 +181,90 @@ async def list_caretakers(
         for u, prof in res.all()
     ]
     return {"data": caretakers}
+
+
+@router.post("/caretakers", status_code=status.HTTP_201_CREATED)
+async def add_caretaker(
+    req: AddCaretakerRequest,
+    admin: User = Depends(require_admin),
+    db: AsyncSession = Depends(get_db)
+):
+    contact = req.contact.strip()
+    is_email = "@" in contact
+    normalized_email = contact.lower() if is_email else None
+    phone = None if is_email else contact
+
+    existing_res = await db.execute(
+        select(User).where(
+            or_(
+                User.email == normalized_email if normalized_email else False,
+                User.phone_e164 == phone if phone else False
+            )
+        )
+    )
+    if existing_res.scalar_one_or_none():
+        raise AppException(
+            code="user_exists",
+            message="A user with this email or contact already exists.",
+            status_code=status.HTTP_409_CONFLICT
+        )
+
+    caretaker_id = f"usr-ct-{uuid.uuid4().hex[:8]}"
+    user = User(
+        id=caretaker_id,
+        email=normalized_email,
+        phone_e164=phone,
+        password_hash=hash_password(req.password),
+        status="active",
+    )
+    db.add(user)
+    await db.flush()
+
+    db.add(UserProfile(
+        user_id=caretaker_id,
+        full_name=req.full_name.strip(),
+        sex="unspecified",
+        declared_context={"conditions": [], "allergies": []},
+    ))
+    db.add(UserRole(user_id=caretaker_id, role="caregiver"))
+    db.add(UserSetting(user_id=caretaker_id, language=req.language or "en", theme="dark"))
+    db.add(Consent(user_id=caretaker_id, purpose="health_data", granted=True))
+
+    assigned_candidates = []
+    for cand_id in (req.candidate_ids or []):
+        cand_res = await db.execute(
+            select(User)
+            .join(UserRole, UserRole.user_id == User.id)
+            .where(User.id == cand_id, User.deleted_at.is_(None), UserRole.role == "primary_user")
+        )
+        if not cand_res.scalar_one_or_none():
+            continue
+        await _ensure_caretaker_link_and_permissions(db, cand_id, caretaker_id)
+        cp_res = await db.execute(select(UserProfile.full_name).where(UserProfile.user_id == cand_id))
+        assigned_candidates.append({"id": cand_id, "name": cp_res.scalar_one_or_none() or "Candidate"})
+
+    db.add(AuditLog(
+        actor_id=admin.id,
+        subject_id=caretaker_id,
+        action="admin_add_caretaker",
+        detail={
+            "full_name": req.full_name.strip(),
+            "contact": contact,
+            "candidate_ids": [c["id"] for c in assigned_candidates],
+        },
+    ))
+
+    await db.commit()
+    return {
+        "data": {
+            "id": caretaker_id,
+            "full_name": req.full_name.strip(),
+            "email": normalized_email,
+            "phone": phone,
+            "role": "caregiver",
+            "candidates": assigned_candidates,
+        }
+    }
 
 
 @router.post("/candidates", status_code=status.HTTP_201_CREATED)
