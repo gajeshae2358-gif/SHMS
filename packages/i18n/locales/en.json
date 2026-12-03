@@ -1,0 +1,121 @@
+{
+  "app": {
+    "name": "Smart Health Monitoring System",
+    "tagline": "AI-Powered Health Assistant & Wearable Intelligence"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "patients": "Patients",
+    "liveMonitor": "Live Monitor",
+    "reports": "Reports",
+    "alerts": "Alerts",
+    "settings": "Settings",
+    "devices": "Devices",
+    "assistant": "AI Assistant",
+    "food": "Food & Nutrition",
+    "medications": "Medications",
+    "emergency": "Emergency SOS",
+    "family": "Family & Caregivers",
+    "profile": "Profile",
+    "logout": "Log Out"
+  },
+  "dashboard": {
+    "title": "Health Overview",
+    "subtitle": "Real-time vitals monitoring and biometric trend analysis",
+    "searchPlaceholder": "Search patients, readings, medications...",
+    "quickActions": "Quick Actions",
+    "addReading": "Add Reading",
+    "scanMeal": "Scan Meal",
+    "addMedicine": "Add Medicine",
+    "openAssistant": "Ask Assistant",
+    "recentHistory": "Last 24 Hours History",
+    "linkedUsers": "Authorized Patients Overview",
+    "systemStatus": "System Active - Sync Stable"
+  },
+  "vitals": {
+    "heartRate": "Heart Rate",
+    "bp": "Blood Pressure",
+    "systolic": "Systolic",
+    "diastolic": "Diastolic",
+    "spo2": "SpO2 (Oxygen)",
+    "temperature": "Body Temperature",
+    "glucose": "Blood Glucose",
+    "respiratoryRate": "Respiratory Rate",
+    "steps": "Steps & Activity",
+    "sleep": "Sleep Duration",
+    "bpmUnit": "BPM",
+    "mmhgUnit": "mmHg",
+    "percentUnit": "%",
+    "tempUnit": "°C",
+    "glucoseUnit": "mg/dL",
+    "stepsUnit": "steps",
+    "hoursUnit": "hrs"
+  },
+  "status": {
+    "normal": "Normal",
+    "atRisk": "At Risk",
+    "critical": "Critical",
+    "attention": "Attention",
+    "insufficientData": "Insufficient Data",
+    "connected": "Connected",
+    "syncing": "Syncing",
+    "disconnected": "Disconnected"
+  },
+  "source": {
+    "manual": "Manual Entry",
+    "device": "Wearable Device",
+    "import": "Health Store Import",
+    "estimated": "Estimated Value"
+  },
+  "medications": {
+    "title": "Medication Schedules",
+    "subtitle": "Prescriptions, timings and adherence tracking",
+    "takeDose": "Taken",
+    "skipDose": "Skip",
+    "snooze": "Snooze",
+    "adherence": "Adherence Rate",
+    "refill": "Refill Supply",
+    "daysRemaining": "days remaining"
+  },
+  "emergency": {
+    "sos": "EMERGENCY SOS",
+    "pressPrompt": "Press and hold to trigger alert",
+    "countdown": "Sending emergency alert in {seconds} seconds...",
+    "cancel": "Cancel Alert",
+    "sent": "Emergency SOS Dispatched",
+    "locationSharing": "Sharing live coordinates with emergency contacts and caregivers",
+    "call112": "Call Emergency Services (112)",
+    "offlineNotice": "Offline Mode: Launching phone dialler directly"
+  },
+  "food": {
+    "title": "AI Nutrition Intelligence",
+    "subtitle": "Snap a photo of your meal to calculate estimated nutrients",
+    "uploadPrompt": "Upload or capture meal photo",
+    "analyzing": "Analyzing ingredients and portions...",
+    "detectedItems": "Detected Foods",
+    "portion": "Portion",
+    "calories": "Calories",
+    "protein": "Protein",
+    "fiber": "Fiber",
+    "carbs": "Carbohydrates",
+    "fat": "Fat",
+    "confirmMeal": "Confirm & Log Meal",
+    "estimatedNotice": "Nutritional values are approximate estimates. Adjust portions as needed."
+  },
+  "assistant": {
+    "title": "AI Personal Health Assistant",
+    "subtitle": "Ask questions in English or தமிழ். Grounded in your personal health records.",
+    "inputPlaceholder": "Ask a health question (e.g. 'Explain my blood pressure trend')...",
+    "send": "Send",
+    "speaking": "Listening...",
+    "disclaimer": "AI provides wellness information only. It cannot diagnose disease or prescribe medications. In an emergency, press Emergency SOS.",
+    "citations": "Referenced Records"
+  },
+  "accessibility": {
+    "seniorMode": "Senior Citizen Mode (Simple & Large Touch Targets)",
+    "highContrast": "High Contrast Mode",
+    "fontSize": "Font Size",
+    "language": "Language / மொழி"
+  }
+}
+

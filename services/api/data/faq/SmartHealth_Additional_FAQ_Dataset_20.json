@@ -1,0 +1,444 @@
+{
+  "dataset_name": "Smart Health Monitoring System - Additional FAQ Knowledge Base",
+  "dataset_version": "1.0",
+  "language_support": [
+    "en",
+    "ta"
+  ],
+  "faq_count": 20,
+  "faq_id_range": "FAQ021-FAQ040",
+  "purpose": "Additional bilingual educational FAQs for the existing Smart Health Monitoring System AI Assistant.",
+  "matching_guidance": {
+    "search_fields": [
+      "question.en",
+      "question.ta"
+    ],
+    "answer_language": "Use the language of the user's question when an answer is available.",
+    "faq_first": "Return the stored FAQ answer when a reliable FAQ match is found; do not require Gemini to answer a matched FAQ.",
+    "no_match": "Use the configured AI provider only when no reliable FAQ match exists.",
+    "safety": "Always include the FAQ safety note. Do not diagnose, prescribe, or change medication advice."
+  },
+  "review_status": "Draft - clinician review required before production use",
+  "faqs": [
+    {
+      "faq_id": "FAQ021",
+      "category": "Blood Pressure",
+      "question": {
+        "en": "Why does blood pressure change throughout the day?",
+        "ta": "இரத்த அழுத்தம் ஏன் நாள் முழுவதும் மாறுபடுகிறது?"
+      },
+      "answer": {
+        "en": "Blood pressure naturally changes during the day due to activity, stress, sleep, posture, meals, caffeine and medicines. For a more useful comparison, measure it at a consistent time, after sitting quietly for five minutes, using the correct cuff size and position. Record readings rather than judging health from one measurement.",
+        "ta": "செயல்பாடு, மன அழுத்தம், தூக்கம், உட்காரும் நிலை, உணவு, கஃபீன் மற்றும் மருந்துகள் போன்ற காரணங்களால் இரத்த அழுத்தம் நாள் முழுவதும் இயல்பாக மாறலாம். ஒப்பிடுவதற்கு, ஒரே நேரத்தில் அளவிடவும். அளவிடுவதற்கு முன் ஐந்து நிமிடங்கள் அமைதியாக அமர்ந்து, சரியான அளவிலான கஃப் மற்றும் முறையைப் பயன்படுத்தவும். ஒரே அளவை வைத்து முடிவு செய்யாமல், பல அளவுகளைப் பதிவு செய்யவும்."
+      },
+      "safety_note": {
+        "en": "Do not change prescribed medicines based on a single reading. Seek urgent care for very high readings with chest pain, breathlessness, weakness, confusion or vision changes.",
+        "ta": "ஒரே ஒரு அளவை வைத்து மருத்துவர் பரிந்துரைத்த மருந்தை மாற்ற வேண்டாம். மிக அதிகமான அளவுடன் மார்பு வலி, மூச்சுத்திணறல், பலவீனம், குழப்பம் அல்லது பார்வை மாற்றம் இருந்தால் உடனடி மருத்துவ உதவி பெறவும்."
+      },
+      "source": {
+        "title": "American Heart Association – Monitoring Your Blood Pressure at Home",
+        "url": "https://www.heart.org/en/health-topics/high-blood-pressure/monitoring-your-blood-pressure-at-home"
+      },
+      "review_status": "Draft - clinician review required"
+    },
+    {
+      "faq_id": "FAQ022",
+      "category": "Blood Pressure",
+      "question": {
+        "en": "Can stress temporarily increase blood pressure?",
+        "ta": "மன அழுத்தம் தற்காலிகமாக இரத்த அழுத்தத்தை அதிகரிக்குமா?"
+      },
+      "answer": {
+        "en": "Yes. Stress can temporarily raise blood pressure because the body releases stress hormones that make the heart beat faster and blood vessels narrow. Once the stress response settles, blood pressure may return toward its usual level. Relaxation, adequate sleep and regular activity can support overall blood-pressure management.",
+        "ta": "ஆம். மன அழுத்தத்தின் போது உடலில் சுரக்கும் ஹார்மோன்கள் இதயத் துடிப்பை அதிகரித்து இரத்தக் குழாய்களைச் சுருக்குவதால் இரத்த அழுத்தம் தற்காலிகமாக உயரலாம். மன அழுத்தம் குறைந்ததும் அது வழக்கமான நிலைக்குத் திரும்பலாம். ஓய்வு, போதிய தூக்கம் மற்றும் வழக்கமான உடற்பயிற்சி உதவக்கூடும்."
+      },
+      "safety_note": {
+        "en": "Repeated high readings should be discussed with a healthcare professional; do not assume they are caused only by stress.",
+        "ta": "மீண்டும் மீண்டும் அதிகமான அளவுகள் வந்தால் சுகாதார நிபுணரிடம் ஆலோசிக்கவும்; அது மன அழுத்தத்தால் மட்டுமே என்று கருத வேண்டாம்."
+      },
+      "source": {
+        "title": "American Heart Association – Managing Stress to Control High Blood Pressure",
+        "url": "https://www.heart.org/en/health-topics/high-blood-pressure/changes-you-can-make-to-manage-high-blood-pressure/managing-stress-to-control-high-blood-pressure"
+      },
+      "review_status": "Draft - clinician review required"
+    },
+    {
+      "faq_id": "FAQ023",
+      "category": "Blood Pressure",
+      "question": {
+        "en": "What is the difference between systolic and diastolic pressure?",
+        "ta": "சிஸ்டாலிக் மற்றும் டயஸ்டாலிக் இரத்த அழுத்தத்திற்கிடையிலான வேறுபாடு என்ன?"
+      },
+      "answer": {
+        "en": "Systolic pressure is the top number. It measures pressure in the arteries when the heart contracts. Diastolic pressure is the bottom number. It measures pressure when the heart relaxes between beats. Both numbers are important when interpreting a blood-pressure reading.",
+        "ta": "சிஸ்டாலிக் அழுத்தம் என்பது மேலே காணப்படும் எண். இதயம் சுருங்கும்போது தமனிகளில் இருக்கும் அழுத்தத்தை இது குறிக்கிறது. டயஸ்டாலிக் அழுத்தம் என்பது கீழே காணப்படும் எண். இதயத் துடிப்புகளுக்கு இடையில் இதயம் தளரும்போது இருக்கும் அழுத்தத்தை இது குறிக்கிறது. இரு எண்களும் முக்கியமானவை."
+      },
+      "safety_note": {
+        "en": "Only a healthcare professional can interpret readings in the context of age, health conditions and treatment.",
+        "ta": "வயது, உடல்நிலை மற்றும் சிகிச்சையைப் பொருத்து அளவுகளை சுகாதார நிபுணர் மதிப்பிட வேண்டும்."
+      },
+      "source": {
+        "title": "American Heart Association – Understanding Blood Pressure Readings",
+        "url": "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings"
+      },
+      "review_status": "Draft - clinician review required"
+    },
+    {
+      "faq_id": "FAQ024",
+      "category": "Blood Pressure",
+      "question": {
+        "en": "Can regular walking help manage blood pressure?",
+        "ta": "தொடர்ந்து நடப்பது இரத்த அழுத்தத்தை கட்டுப்படுத்த உதவுமா?"
+      },
+      "answer": {
+        "en": "Regular physical activity such as walking can support heart health and help manage blood pressure over time. Start at a comfortable pace and gradually increase duration according to ability. A healthcare professional can advise on a safe activity plan, especially for people with heart conditions, balance problems or other limitations.",
+        "ta": "நடைப்பயிற்சி போன்ற வழக்கமான உடல் செயல்பாடு இதய ஆரோக்கியத்தையும் இரத்த அழுத்தக் கட்டுப்பாட்டையும் ஆதரிக்கலாம். வசதியான வேகத்தில் தொடங்கி, உடல் திறனைப் பொறுத்து நேரத்தை மெதுவாக அதிகரிக்கவும். இதய நோய், சமநிலைப் பிரச்சினை அல்லது பிற உடல் வரம்புகள் உள்ளவர்கள் பாதுகாப்பான பயிற்சி திட்டத்திற்காக சுகாதார நிபுணரிடம் ஆலோசிக்க வேண்டும்."
+      },
+      "safety_note": {
+        "en": "Stop and seek medical advice if activity causes chest pain, faintness or unusual breathlessness.",
+        "ta": "நடக்கும்போது மார்பு வலி, மயக்கம் அல்லது வழக்கத்திற்கு மாறான மூச்சுத்திணறல் ஏற்பட்டால் நிறுத்தி மருத்துவ ஆலோசனை பெறவும்."
+      },
+      "source": {
+        "title": "CDC – Physical Activity Basics",
+        "url": "https://www.cdc.gov/physical-activity-basics/"
+      },
+      "review_status": "Draft - clinician review required"
+    },
+    {
+      "faq_id": "FAQ025",
+      "category": "Heart Rate",
+      "question": {
+        "en": "Why does heart rate increase while walking?",
+        "ta": "நடக்கும்போது இதயத் துடிப்பு ஏன் அதிகரிக்கிறது?"
+      },
+      "answer": {
+        "en": "During walking, working muscles need more oxygen. The heart responds by pumping more blood, so heart rate usually rises. The amount of increase depends on walking speed, fitness, age, temperature, medicines and health conditions. It should generally ease toward the usual level after resting.",
+        "ta": "நடக்கும்போது தசைகளுக்கு அதிக ஆக்சிஜன் தேவைப்படுகிறது. அதற்காக இதயம் அதிக இரத்தத்தை அனுப்புவதால் இதயத் துடிப்பு பொதுவாக அதிகரிக்கிறது. நடையின் வேகம், உடற்பயிற்சி பழக்கம், வயது, வெப்பநிலை, மருந்துகள் மற்றும் உடல்நிலை ஆகியவற்றைப் பொறுத்து அதிகரிப்பு மாறும். ஓய்வெடுத்த பின் அது வழக்கமான நிலைக்குத் திரும்ப வேண்டும்."
+      },
+      "safety_note": {
+        "en": "Seek medical advice for a new or unusual heart-rate response, especially with chest discomfort, fainting or breathlessness.",
+        "ta": "புதியதாக அல்லது வழக்கத்திற்கு மாறாக இதயத் துடிப்பு மாறினால், குறிப்பாக மார்பு அசௌகரியம், மயக்கம் அல்லது மூச்சுத்திணறலுடன் இருந்தால் மருத்துவ ஆலோசனை பெறவும்."
+      },
+      "source": {
+        "title": "MedlinePlus – Pulse",
+        "url": "https://medlineplus.gov/ency/article/003399.htm"
+      },
+      "review_status": "Draft - clinician review required"
+    },
+    {
+      "faq_id": "FAQ026",
+      "category": "Heart Rate",
+      "question": {
+        "en": "How does age affect resting heart rate?",
+        "ta": "வயது ஓய்வு நேர இதயத் துடிப்பை எவ்வாறு பாதிக்கிறது?"
+      },
+      "answer": {
+        "en": "Resting heart rate can vary with age, fitness, medicines and health conditions. Many adults have a resting pulse between 60 and 100 beats per minute, but this range is not suitable for every person. Trained people and some people taking medicines may have lower rates.",
+        "ta": "ஓய்வு நேர இதயத் துடிப்பு வயது, உடற்பயிற்சி திறன், மருந்துகள் மற்றும் உடல்நிலையைப் பொறுத்து மாறும். பல பெரியவர்களுக்கு நிமிடத்திற்கு 60 முதல் 100 துடிப்புகள் இருக்கலாம்; ஆனால் இந்த வரம்பு அனைவருக்கும் பொருந்தாது. பயிற்சி பெற்றவர்களுக்கும் சில மருந்துகள் உட்கொள்பவர்களுக்கும் குறைவாக இருக்கலாம்."
+      },
+      "safety_note": {
+        "en": "Use personal clinical advice rather than treating a general range as a diagnosis.",
+        "ta": "பொதுவான வரம்பை நோயறிதலாகக் கருதாமல், தனிப்பட்ட மருத்துவ ஆலோசனையைப் பின்பற்றவும்."
+      },
+      "source": {
+        "title": "MedlinePlus – Pulse",
+        "url": "https://medlineplus.gov/ency/article/003399.htm"
+      },
+      "review_status": "Draft - clinician review required"
+    },
+    {
+      "faq_id": "FAQ027",
+      "category": "Heart Rate",
+      "question": {
+        "en": "Can dehydration cause an increased heart rate?",
+        "ta": "நீரிழப்பு இதயத் துடிப்பை அதிகரிக்குமா?"
+      },
+      "answer": {
+        "en": "Dehydration can reduce the amount of fluid circulating in the body. The heart may beat faster to help maintain blood flow. Thirst, dry mouth, dark urine, tiredness and dizziness can occur. Older adults may be more vulnerable to dehydration.",
+        "ta": "உடலில் திரவம் குறைவதால் இரத்த ஓட்டத்தைப் பராமரிக்க இதயம் வேகமாகத் துடிக்கலாம். தாகம், வாய் உலர்வு, கருமையான சிறுநீர், சோர்வு மற்றும் தலைச்சுற்றல் ஏற்படலாம். வயதானவர்களுக்கு நீரிழப்பு ஏற்படும் அபாயம் அதிகமாக இருக்கலாம்."
+      },
+      "safety_note": {
+        "en": "People with heart or kidney conditions or fluid restrictions should follow their clinician's advice about fluid intake.",
+        "ta": "இதயம் அல்லது சிறுநீரகப் பிரச்சினை உள்ளவர்கள் அல்லது திரவக் கட்டுப்பாடு உள்ளவர்கள் எவ்வளவு தண்ணீர் குடிக்க வேண்டும் என்பதை மருத்துவரிடம் உறுதிப்படுத்தவும்."
+      },
+      "source": {
+        "title": "MedlinePlus – Dehydration",
+        "url": "https://medlineplus.gov/dehydration.html"
+      },
+      "review_status": "Draft - clinician review required"
+    },
+    {
+      "faq_id": "FAQ028",
+      "category": "Heart Rate",
+      "question": {
+        "en": "When should I be concerned about a sudden change in heart rate?",
+        "ta": "இதயத் துடிப்பில் திடீர் மாற்றம் ஏற்பட்டால் எப்போது கவலைப்பட வேண்டும்?"
+      },
+      "answer": {
+        "en": "A sudden change that is unusual for you, persistent, or occurs at rest deserves medical advice, especially if it is accompanied by weakness, dizziness or palpitations. A smartwatch reading can be a useful prompt to recheck, but it is not a medical diagnosis.",
+        "ta": "உங்களுக்கு வழக்கமில்லாத திடீர் மாற்றம், நீடித்த மாற்றம் அல்லது ஓய்வில் ஏற்படும் மாற்றம் இருந்தால் மருத்துவ ஆலோசனை பெற வேண்டும். குறிப்பாக பலவீனம், தலைச்சுற்றல் அல்லது இதயத் துடிப்பு உணர்வு இருந்தால் கவனம் தேவை. ஸ்மார்ட்வாட்ச் அளவை மீண்டும் சரிபார்க்கும் அறிகுறியாக மட்டும் கருதவும்; அது மருத்துவ நோயறிதல் அல்ல."
+      },
+      "safety_note": {
+        "en": "Seek emergency help for chest pain, fainting, severe breathlessness or signs of stroke.",
+        "ta": "மார்பு வலி, மயக்கம், கடுமையான மூச்சுத்திணறல் அல்லது பக்கவாத அறிகுறிகள் இருந்தால் அவசர உதவி பெறவும்."
+      },
+      "source": {
+        "title": "MedlinePlus – Heart Palpitations",
+        "url": "https://medlineplus.gov/ency/article/003081.htm"
+      },
+      "review_status": "Draft - clinician review required"
+    },
+    {
+      "faq_id": "FAQ029",
+      "category": "SpO2",
+      "question": {
+        "en": "Can cold fingers affect SpO2 readings?",
+        "ta": "குளிர்ந்த விரல்கள் SpO2 அளவை பாதிக்குமா?"
+      },
+      "answer": {
+        "en": "Yes. Cold hands or poor circulation can make a pulse oximeter reading less reliable. Warm the hand, keep still and repeat the measurement according to the device instructions. Check that the sensor is fitted correctly.",
+        "ta": "ஆம். குளிர்ந்த கைகள் அல்லது குறைந்த இரத்த ஓட்டம் பல்ஸ் ஆக்சிமீட்டர் அளவை நம்பகமற்றதாக்கலாம். கையை வெதுவெதுப்பாக்கி, அசையாமல் வைத்து, கருவியின் வழிமுறைகளின்படி மீண்டும் அளவிடவும். சென்சார் சரியாக பொருத்தப்பட்டுள்ளதா எனப் பார்க்கவும்."
+      },
+      "safety_note": {
+        "en": "Do not delay medical help when symptoms are severe, even if the device reading appears normal.",
+        "ta": "அறிகுறிகள் கடுமையாக இருந்தால் கருவி சாதாரண அளவை காட்டினாலும் மருத்துவ உதவியைத் தாமதிக்க வேண்டாம்."
+      },
+      "source": {
+        "title": "FDA – Pulse Oximeter Accuracy and Limitations",
+        "url": "https://www.fda.gov/medical-devices/products-and-medical-procedures/pulse-oximeters"
+      },
+      "review_status": "Draft - clinician review required"
+    },
+    {
+      "faq_id": "FAQ030",
+      "category": "SpO2",
+      "question": {
+        "en": "Why does SpO2 fluctuate during sleep?",
+        "ta": "தூக்கத்தின் போது SpO2 ஏன் மாறுபடுகிறது?"
+      },
+      "answer": {
+        "en": "Readings can fluctuate because of movement, sensor position, circulation, device fit and normal changes during sleep. Consumer wearables may not measure oxygen levels as accurately as medical devices. Repeated unusual readings should be discussed with a healthcare professional, particularly if symptoms occur.",
+        "ta": "உடல் அசைவு, சென்சார் நிலை, இரத்த ஓட்டம், கருவியின் பொருத்தம் மற்றும் தூக்கத்தின் போது ஏற்படும் இயல்பான மாற்றங்கள் காரணமாக அளவுகள் மாறலாம். நுகர்வோர் ஸ்மார்ட்வாட்ச்கள் மருத்துவக் கருவிகளைப் போல துல்லியமாக ஆக்சிஜன் அளவை அளவிடாமல் இருக்கலாம். மீண்டும் மீண்டும் வழக்கத்திற்கு மாறான அளவுகள் வந்தால், குறிப்பாக அறிகுறிகளுடன் இருந்தால், சுகாதார நிபுணரிடம் ஆலோசிக்கவும்."
+      },
+      "safety_note": {
+        "en": "Do not use a smartwatch reading alone to diagnose a sleep or breathing disorder.",
+        "ta": "தூக்கம் அல்லது சுவாசக் கோளாறை கண்டறிய ஸ்மார்ட்வாட்ச் அளவை மட்டும் பயன்படுத்த வேண்டாம்."
+      },
+      "source": {
+        "title": "FDA – Pulse Oximeter Accuracy and Limitations",
+        "url": "https://www.fda.gov/medical-devices/products-and-medical-procedures/pulse-oximeters"
+      },
+      "review_status": "Draft - clinician review required"
+    },
+    {
+      "faq_id": "FAQ031",
+      "category": "SpO2",
+      "question": {
+        "en": "Can nail polish affect pulse oximeter readings?",
+        "ta": "நகப்பூச்சு பல்ஸ் ஆக்சிமீட்டர் அளவை பாதிக்குமா?"
+      },
+      "answer": {
+        "en": "Some nail polish, artificial nails or dark coatings can interfere with a fingertip pulse oximeter. If the reading seems unexpected, try another suitable finger without nail polish and follow the device instructions.",
+        "ta": "சில வகை நகப்பூச்சு, செயற்கை நகங்கள் அல்லது அடர்ந்த நிறப் பூச்சுகள் விரல் பல்ஸ் ஆக்சிமீட்டர் அளவை பாதிக்கலாம். எதிர்பாராத அளவு வந்தால், நகப்பூச்சு இல்லாத வேறு பொருத்தமான விரலில் அளவிட்டு, கருவியின் வழிமுறைகளைப் பின்பற்றவும்."
+      },
+      "safety_note": {
+        "en": "Do not rely on a single reading if the person has breathing difficulty or appears unwell.",
+        "ta": "மூச்சுத்திணறல் அல்லது உடல்நிலை சரியில்லாத நிலை இருந்தால் ஒரே அளவை மட்டும் நம்ப வேண்டாம்."
+      },
+      "source": {
+        "title": "FDA – Pulse Oximeter Accuracy and Limitations",
+        "url": "https://www.fda.gov/medical-devices/products-and-medical-procedures/pulse-oximeters"
+      },
+      "review_status": "Draft - clinician review required"
+    },
+    {
+      "faq_id": "FAQ032",
+      "category": "SpO2",
+      "question": {
+        "en": "What should I do if my smartwatch shows a low SpO2 reading?",
+        "ta": "ஸ்மார்ட்வாட்ச் குறைந்த SpO2 அளவை காட்டினால் என்ன செய்ய வேண்டும்?"
+      },
+      "answer": {
+        "en": "Sit down, rest, warm your hand and repeat the measurement while keeping still and ensuring the watch fits correctly. Check symptoms as well as the number. Smartwatch oxygen readings are estimates and should not replace a medical pulse oximeter or clinical assessment.",
+        "ta": "அமர்ந்து ஓய்வெடுக்கவும், கையை வெதுவெதுப்பாக்கவும், அசையாமல் இருந்து வாட்ச் சரியாக பொருந்தியுள்ளதா என உறுதிப்படுத்தி மீண்டும் அளவிடவும். எண்ணை மட்டுமல்லாமல் அறிகுறிகளையும் கவனிக்கவும். ஸ்மார்ட்வாட்ச் ஆக்சிஜன் அளவு ஒரு மதிப்பீடு மட்டுமே; அது மருத்துவ பல்ஸ் ஆக்சிமீட்டர் அல்லது மருத்துவ பரிசோதனைக்கு மாற்றாகாது."
+      },
+      "safety_note": {
+        "en": "Seek urgent medical help for severe breathlessness, blue lips or face, chest pain, confusion or fainting. Follow clinician-specific thresholds if you have been given them.",
+        "ta": "கடுமையான மூச்சுத்திணறல், உதடு அல்லது முகம் நீலமாகுதல், மார்பு வலி, குழப்பம் அல்லது மயக்கம் இருந்தால் உடனடி மருத்துவ உதவி பெறவும். மருத்துவர் தனிப்பட்ட அளவு வரம்புகளை வழங்கியிருந்தால் அவற்றைப் பின்பற்றவும்."
+      },
+      "source": {
+        "title": "FDA – Pulse Oximeter Accuracy and Limitations",
+        "url": "https://www.fda.gov/medical-devices/products-and-medical-procedures/pulse-oximeters"
+      },
+      "review_status": "Draft - clinician review required"
+    },
+    {
+      "faq_id": "FAQ033",
+      "category": "Food & Nutrition",
+      "question": {
+        "en": "Which foods are rich in fibre?",
+        "ta": "நார்ச்சத்து அதிகம் உள்ள உணவுகள் எவை?"
+      },
+      "answer": {
+        "en": "Fibre-rich foods include beans, lentils, chickpeas, peas, vegetables, fruits, oats and whole grains. Increase fibre gradually and drink suitable fluids. A varied diet is generally a practical way to obtain fibre.",
+        "ta": "பயறு வகைகள், பருப்பு, கொண்டைக்கடலை, பட்டாணி, காய்கறிகள், பழங்கள், ஓட்ஸ் மற்றும் முழுதானியங்களில் நார்ச்சத்து அதிகம் உள்ளது. நார்ச்சத்தை மெதுவாக அதிகரித்து, உடல்நிலைக்கு ஏற்ற திரவங்களைப் பருகவும். பல்வகை உணவுகளைச் சேர்ப்பது நார்ச்சத்தைப் பெற உதவும்."
+      },
+      "safety_note": {
+        "en": "People with bowel conditions or prescribed dietary restrictions should ask a healthcare professional for individual advice.",
+        "ta": "குடல் தொடர்பான நோய்கள் அல்லது குறிப்பிட்ட உணவுக் கட்டுப்பாடுகள் உள்ளவர்கள் தனிப்பட்ட ஆலோசனை பெற வேண்டும்."
+      },
+      "source": {
+        "title": "MedlinePlus – Dietary Fiber",
+        "url": "https://medlineplus.gov/dietaryfiber.html"
+      },
+      "review_status": "Draft - clinician review required"
+    },
+    {
+      "faq_id": "FAQ034",
+      "category": "Food & Nutrition",
+      "question": {
+        "en": "What are good vegetarian sources of protein?",
+        "ta": "சைவ உணவில் புரதம் அதிகம் உள்ள உணவுகள் எவை?"
+      },
+      "answer": {
+        "en": "Useful vegetarian protein sources include lentils, beans, chickpeas, peas, soy foods such as tofu, nuts, seeds, milk, curd and paneer. Including different protein-rich foods across the day can help provide a range of nutrients.",
+        "ta": "பருப்பு வகைகள், பயறு, கொண்டைக்கடலை, பட்டாணி, டோஃபு போன்ற சோயா உணவுகள், கொட்டைகள், விதைகள், பால், தயிர் மற்றும் பனீர் ஆகியவை சைவ புரத உணவுகளாகும். நாள்தோறும் பல்வேறு புரத உணவுகளைச் சேர்ப்பது பல ஊட்டச்சத்துகளைப் பெற உதவும்."
+      },
+      "safety_note": {
+        "en": "Protein needs vary with age, health and activity. People with kidney disease may need an individualized protein plan.",
+        "ta": "வயது, உடல்நிலை மற்றும் செயல்பாட்டைப் பொறுத்து புரதத் தேவை மாறும். சிறுநீரக நோய் உள்ளவர்களுக்கு தனிப்பட்ட புரத உணவுத் திட்டம் தேவைப்படலாம்."
+      },
+      "source": {
+        "title": "MedlinePlus – Protein in Diet",
+        "url": "https://medlineplus.gov/ency/article/002467.htm"
+      },
+      "review_status": "Draft - clinician review required"
+    },
+    {
+      "faq_id": "FAQ035",
+      "category": "Food & Nutrition",
+      "question": {
+        "en": "How can I reduce excess salt in my diet?",
+        "ta": "உணவில் அதிகப்படியான உப்பை எவ்வாறு குறைக்கலாம்?"
+      },
+      "answer": {
+        "en": "Use less salt while cooking, taste food before adding extra salt, and limit salty packaged foods, pickles, papads, processed meats and salty snacks. Herbs, spices, lemon and other flavourings can add taste without relying on extra salt. Check food labels where available.",
+        "ta": "சமைக்கும் போது உப்பைக் குறைக்கவும்; கூடுதல் உப்பு சேர்ப்பதற்கு முன் உணவைச் சுவைக்கவும். உப்பு அதிகமுள்ள பாக்கெட் உணவுகள், ஊறுகாய், அப்பளம், பதப்படுத்தப்பட்ட இறைச்சி மற்றும் உப்பு சிற்றுண்டிகளை குறைக்கவும். மூலிகைகள், மசாலா, எலுமிச்சை போன்றவை கூடுதல் உப்பின்றி சுவை தரும். கிடைக்கும் இடங்களில் உணவு லேபிள்களைப் பார்க்கவும்."
+      },
+      "safety_note": {
+        "en": "Do not use potassium-based salt substitutes without medical advice, especially with kidney disease or certain medicines.",
+        "ta": "சிறுநீரக நோய் அல்லது சில மருந்துகள் உட்கொள்வோர் மருத்துவர் ஆலோசனை இல்லாமல் பொட்டாசியம் கலந்த உப்பு மாற்றுப் பொருட்களைப் பயன்படுத்த வேண்டாம்."
+      },
+      "source": {
+        "title": "WHO – Sodium Reduction",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/salt-reduction"
+      },
+      "review_status": "Draft - clinician review required"
+    },
+    {
+      "faq_id": "FAQ036",
+      "category": "Food & Nutrition",
+      "question": {
+        "en": "What is the difference between carbohydrates, protein and fat?",
+        "ta": "கார்போஹைட்ரேட், புரதம் மற்றும் கொழுப்பு ஆகியவற்றின் வேறுபாடு என்ன?"
+      },
+      "answer": {
+        "en": "Carbohydrates are a major source of energy. Protein helps build and repair body tissues and supports many body functions. Fat provides energy, helps absorb certain vitamins and supports cells. A balanced diet includes appropriate amounts and a variety of sources of all three.",
+        "ta": "கார்போஹைட்ரேட் உடலுக்கு முக்கிய ஆற்றல் மூலமாகும். புரதம் உடல் திசுக்களை உருவாக்கவும் பழுது பார்க்கவும், பல உடல் செயல்பாடுகளுக்கும் உதவுகிறது. கொழுப்பு ஆற்றலை வழங்கி, சில வைட்டமின்கள் உடலில் உறிஞ்சப்படவும் செல்களின் செயல்பாட்டிற்கும் உதவுகிறது. இந்த மூன்றும் சரியான அளவில் பல்வேறு உணவுகளிலிருந்து கிடைப்பது சமநிலையான உணவின் ஒரு பகுதியாகும்."
+      },
+      "safety_note": {
+        "en": "Individual nutrient needs vary; seek a dietitian's advice for diabetes, kidney disease or other medical dietary needs.",
+        "ta": "நீரிழிவு, சிறுநீரக நோய் அல்லது பிற மருத்துவ உணவுத் தேவைகள் உள்ளவர்கள் உணவியல் நிபுணரிடம் ஆலோசிக்கவும்."
+      },
+      "source": {
+        "title": "MedlinePlus – Nutrition",
+        "url": "https://medlineplus.gov/nutrition.html"
+      },
+      "review_status": "Draft - clinician review required"
+    },
+    {
+      "faq_id": "FAQ037",
+      "category": "General Health & Lifestyle",
+      "question": {
+        "en": "How can older adults improve their balance?",
+        "ta": "வயதானவர்கள் தங்களின் உடல் சமநிலையை எவ்வாறு மேம்படுத்தலாம்?"
+      },
+      "answer": {
+        "en": "Older adults can support balance through suitable balance exercises, regular walking and leg-strengthening activities. Examples may include standing with feet together or heel-to-toe standing beside a sturdy counter, with support within reach. Wear well-fitting, non-slip footwear, keep walkways clear and have vision and medicines reviewed when appropriate. Start slowly and choose activities suited to personal ability.",
+        "ta": "வயதானவர்கள் தகுந்த சமநிலைப் பயிற்சிகள், வழக்கமான நடைப்பயிற்சி மற்றும் கால் தசைகளை வலுப்படுத்தும் செயல்பாடுகள் மூலம் உடல் சமநிலையை மேம்படுத்த உதவலாம். உறுதியான மேசை அல்லது பிடிப்புக் கம்பி அருகில், ஆதரவு கிடைக்கும் வகையில் கால்களை ஒன்றாக வைத்து நிற்பது அல்லது ஒரு காலின் குதிகாலை மற்ற காலின் விரல்களுக்கு முன் வைத்து நிற்பது போன்ற பயிற்சிகளைச் செய்யலாம். சரியாகப் பொருந்தும் வழுக்காத காலணிகளை அணியவும்; நடைபாதைகளைத் தடையின்றி வைத்திருக்கவும். மெதுவாகத் தொடங்கி தங்கள் திறனுக்கு ஏற்ற பயிற்சிகளைத் தேர்ந்தெடுக்கவும்."
+      },
+      "safety_note": {
+        "en": "Anyone with repeated falls, dizziness, fainting, pain or difficulty walking should seek professional assessment before balance exercises. Do not practise challenging exercises alone if there is a fall risk.",
+        "ta": "மீண்டும் மீண்டும் விழுதல், தலைச்சுற்றல், மயக்கம், வலி அல்லது நடப்பதில் சிரமம் உள்ளவர்கள் சமநிலைப் பயிற்சிகளைத் தொடங்குவதற்கு முன் மருத்துவ நிபுணரிடம் மதிப்பீடு பெற வேண்டும். விழும் அபாயம் இருந்தால் கடினமான பயிற்சிகளைத் தனியாகச் செய்ய வேண்டாம்."
+      },
+      "source": {
+        "title": "CDC – STEADI: Older Adult Fall Prevention",
+        "url": "https://www.cdc.gov/steadi/"
+      },
+      "review_status": "Draft - clinician review required"
+    },
+    {
+      "faq_id": "FAQ038",
+      "category": "General Health & Lifestyle",
+      "question": {
+        "en": "Why is regular physical activity important?",
+        "ta": "தொடர்ச்சியான உடல் செயல்பாடு ஏன் முக்கியம்?"
+      },
+      "answer": {
+        "en": "Regular physical activity supports heart health, muscle strength, balance, mood, sleep and the ability to carry out daily activities. Choose activities that match your health and ability, and increase them gradually. Some movement is generally better than none.",
+        "ta": "தொடர்ச்சியான உடல் செயல்பாடு இதய ஆரோக்கியம், தசை வலிமை, உடல் சமநிலை, மனநிலை, தூக்கம் மற்றும் அன்றாட செயல்களைச் செய்யும் திறனை ஆதரிக்கிறது. உடல்நிலை மற்றும் திறனுக்கு ஏற்ற செயல்பாடுகளைத் தேர்ந்தெடுத்து மெதுவாக அதிகரிக்கவும். எந்தச் செயல்பாடும் இல்லாததைவிட சிறிதளவு அசைவும் பொதுவாக சிறந்தது."
+      },
+      "safety_note": {
+        "en": "People with chronic conditions or new symptoms should ask a healthcare professional what activity is safe for them.",
+        "ta": "நீடித்த நோய்கள் அல்லது புதிய அறிகுறிகள் உள்ளவர்கள் தங்களுக்கு பாதுகாப்பான உடல் செயல்பாடு எது என்பதை சுகாதார நிபுணரிடம் கேட்க வேண்டும்."
+      },
+      "source": {
+        "title": "WHO – Physical Activity",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/physical-activity"
+      },
+      "review_status": "Draft - clinician review required"
+    },
+    {
+      "faq_id": "FAQ039",
+      "category": "General Health & Lifestyle",
+      "question": {
+        "en": "How can I maintain a healthy sleep routine?",
+        "ta": "ஆரோக்கியமான தூக்கப் பழக்கத்தை எவ்வாறு பராமரிக்கலாம்?"
+      },
+      "answer": {
+        "en": "Try to go to bed and wake up at consistent times, keep the bedroom quiet and comfortable, get daylight and activity during the day, and reduce caffeine late in the day. A calming bedtime routine may help. If sleep problems persist or affect daytime activities, discuss them with a healthcare professional.",
+        "ta": "தினமும் ஒரே நேரத்தில் படுக்கச் சென்று எழ முயற்சிக்கவும். படுக்கையறையை அமைதியாகவும் வசதியாகவும் வைத்திருக்கவும். பகலில் வெளிச்சமும் உடல் செயல்பாடும் கிடைக்கச் செய்யவும்; நாளின் பிற்பகுதியில் கஃபீனைத் தவிர்க்கவும். அமைதியான படுக்கை நேரப் பழக்கம் உதவலாம். தூக்கப் பிரச்சினை நீடித்தால் அல்லது பகல் செயல்பாடுகளை பாதித்தால் சுகாதார நிபுணரிடம் பேசவும்."
+      },
+      "safety_note": {
+        "en": "Do not start sleep medicines or supplements without checking with a healthcare professional.",
+        "ta": "சுகாதார நிபுணரிடம் ஆலோசிக்காமல் தூக்க மருந்துகள் அல்லது கூடுதல் ஊட்டச்சத்து பொருட்களைத் தொடங்க வேண்டாம்."
+      },
+      "source": {
+        "title": "CDC – About Sleep",
+        "url": "https://www.cdc.gov/sleep/about/index.html"
+      },
+      "review_status": "Draft - clinician review required"
+    },
+    {
+      "faq_id": "FAQ040",
+      "category": "General Health & Lifestyle",
+      "question": {
+        "en": "What are common signs of dehydration?",
+        "ta": "நீரிழப்பின் பொதுவான அறிகுறிகள் என்ன?"
+      },
+      "answer": {
+        "en": "Common signs of dehydration include thirst, dry mouth, darker urine, passing urine less often, tiredness and dizziness. Older adults may not always feel thirsty even when they need fluids. Fluid needs vary with health, weather, activity and medicines.",
+        "ta": "நீரிழப்பின் பொதுவான அறிகுறிகள் தாகம், வாய் உலர்வு, கருமையான சிறுநீர், குறைவாக சிறுநீர் கழித்தல், சோர்வு மற்றும் தலைச்சுற்றல் ஆகும். சில வயதானவர்களுக்கு உடலுக்கு திரவம் தேவைப்பட்டாலும் தாகம் தெரியாமல் இருக்கலாம். உடல்நிலை, காலநிலை, செயல்பாடு மற்றும் மருந்துகளைப் பொறுத்து திரவத் தேவை மாறும்."
+      },
+      "safety_note": {
+        "en": "Confusion, fainting, inability to keep fluids down or severe weakness needs prompt medical assessment. People with fluid restrictions should follow their clinician's plan.",
+        "ta": "குழப்பம், மயக்கம், திரவத்தை உட்கொள்ள முடியாமை அல்லது கடுமையான பலவீனம் இருந்தால் உடனடி மருத்துவ மதிப்பீடு தேவை. திரவக் கட்டுப்பாடு உள்ளவர்கள் மருத்துவர் வழங்கிய திட்டத்தைப் பின்பற்ற வேண்டும்."
+      },
+      "source": {
+        "title": "MedlinePlus – Dehydration",
+        "url": "https://medlineplus.gov/dehydration.html"
+      },
+      "review_status": "Draft - clinician review required"
+    }
+  ]
+}

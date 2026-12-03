@@ -1,0 +1,66 @@
+{
+  "expo": {
+    "name": "Smart Health Monitoring System",
+    "slug": "shms-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.shms.health",
+      "infoPlist": {
+        "NSHealthShareUsageDescription": "Antigravity Smart Health requires access to your vitals (heart rate, blood pressure, oxygen saturation, glucose, sleep, and steps) to provide continuous safety monitoring and emergency escalation.",
+        "NSHealthUpdateUsageDescription": "Antigravity Smart Health syncs verified measurements with Apple Health.",
+        "NSLocationWhenInUseUsageDescription": "Your location is used only during Emergency SOS triggering to route emergency paramedics (108/112) to your location.",
+        "NSBluetoothAlwaysUsageDescription": "Allow Smart Health Monitoring System to discover and connect to compatible Bluetooth Low Energy health monitors."
+      }
+    },
+    "android": {
+      "package": "com.shms.health",
+      "permissions": [
+        "android.permission.health.READ_HEART_RATE",
+        "android.permission.health.READ_OXYGEN_SATURATION",
+        "android.permission.health.READ_BLOOD_PRESSURE",
+        "android.permission.health.READ_BLOOD_GLUCOSE",
+        "android.permission.health.READ_BODY_TEMPERATURE",
+        "android.permission.health.READ_STEPS",
+        "android.permission.health.READ_SLEEP",
+        "android.permission.health.READ_RESPIRATORY_RATE",
+        "android.permission.BLUETOOTH_SCAN",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.BLUETOOTH",
+        "android.permission.BLUETOOTH_ADMIN"
+      ]
+    },
+    "plugins": [
+      "expo-dev-client",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 26,
+            "compileSdkVersion": 35,
+            "targetSdkVersion": 34
+          }
+        }
+      ],
+      [
+        "react-native-ble-plx",
+        {
+          "isBackgroundEnabled": true,
+          "neverForLocation": true,
+          "bluetoothAlwaysPermission": "Allow Smart Health Monitoring System to connect to compatible Bluetooth health monitors."
+        }
+      ],
+      "./plugins/withSHMSAndroid.js"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "2299078d-09ae-4fb2-966b-198c14901bbd"
+      }
+    }
+  }
+}

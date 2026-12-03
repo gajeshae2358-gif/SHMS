@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #F4F6FB;
+  --foreground: #101828;
+  --card-bg: rgba(255, 255, 255, 0.92);
+  --card-bg-end: rgba(248, 250, 252, 0.96);
+  --card-border: rgba(203, 213, 225, 0.85);
+  --card-border-hover: rgba(148, 163, 184, 0.9);
+  --card-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.08);
+  --card-shadow-hover: 0 12px 30px -8px rgba(15, 23, 42, 0.14);
+  --primary-accent: #C2500A;
+  --secondary-accent: #0891B2;
+  --scrollbar-track: #E2E8F0;
+  --scrollbar-thumb: #94A3B8;
+  --scrollbar-thumb-hover: #64748B;
+}
+
+.dark {
+  --background: #0A0E19;
+  --foreground: #F8FAFC;
+  --card-bg: rgba(22, 31, 54, 0.8);
+  --card-bg-end: rgba(16, 23, 40, 0.85);
+  --card-border: rgba(51, 65, 85, 0.5);
+  --card-border-hover: rgba(100, 116, 139, 0.6);
+  --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  --card-shadow-hover: 0 12px 36px -8px rgba(0, 0, 0, 0.65);
+  --primary-accent: #FF7A1A;
+  --secondary-accent: #22D3EE;
+  --scrollbar-track: #0A0E19;
+  --scrollbar-thumb: #1E293B;
+  --scrollbar-thumb-hover: #334155;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+/* Custom theme-aware scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Glassmorphism helpers */
+.glass-panel {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.glass-card {
+  background: linear-gradient(135deg, var(--card-bg) 0%, var(--card-bg-end) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+
+.glass-card:hover {
+  border-color: var(--card-border-hover);
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* Glow effects */
+.glow-orange {
+  box-shadow: 0 0 25px -5px rgba(255, 122, 26, 0.35);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 25px -5px rgba(34, 211, 238, 0.3);
+}
+
+.glow-crimson {
+  box-shadow: 0 0 25px -5px rgba(255, 77, 109, 0.35);
+}
+
+/* Senior Mode (High contrast, enlarged touch targets, larger fonts) */
+body.senior-mode {
+  font-size: 110%;
+}
+
+body.senior-mode .glass-panel,
+body.senior-mode .glass-card {
+  background: #FFFFFF !important;
+  border: 2px solid #334155 !important;
+  backdrop-filter: none !important;
+}
+
+.dark body.senior-mode .glass-panel,
+.dark body.senior-mode .glass-card {
+  background: #101728 !important;
+  border: 2px solid #64748B !important;
+  backdrop-filter: none !important;
+}
+
+body.senior-mode button,
+body.senior-mode a {
+  min-height: 48px;
+  min-width: 48px;
+}

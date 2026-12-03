@@ -1,0 +1,26 @@
+# Environment files (never commit secrets)
+.env
+*.env
+.env.*
+!.env.example
+services/api/.env
+apps/web/.env*
+!apps/web/.env.example
+
+# Python / Virtualenv / Cache
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Node / Next.js / Test artifacts
+node_modules/
+.next/
+out/
+.test-dist/
+*.tsbuildinfo
